@@ -17,6 +17,22 @@
      you know what to do).
 -->
 
+## Release 2.27.7 (2026-12-14)
+
+### Breaking Changes
+
+- `--github-auth-stdin`, `--registries-auth-stdin` and `--external-repository-token-stdin` no longer accept a value on the command line, as in `--github-auth-stdin=<token>`. Pass the value on standard input instead, or omit the option and set the `GITHUB_TOKEN`, `CODEQL_REGISTRIES_AUTH` or `CODEQL_EXTERNAL_REPOSITORY_TOKEN` environment variable.
+
+### Security Fixes
+
+- In earlier versions, the CodeQL CLI could write credentials to build tracing files or logs. `codeql database create`, `codeql database trace-command` and `codeql database init --begin-tracing` no longer write the `CODEQL_REGISTRIES_AUTH` and `CODEQL_EXTERNAL_REPOSITORY_TOKEN` environment variables to the `tracer.environment` file or to the files that `--begin-tracing` creates. Credentials read from standard input with `--github-auth-stdin`, `--registries-auth-stdin` or `--external-repository-token-stdin` are no longer written to log files, diagnostics or error messages when a command runs other CodeQL commands internally. For more information, see the [CodeQL CLI security advisory](https://github.com/github/codeql-cli-binaries/security/advisories/GHSA-xxjw-29hm-5vc9).
+
+  If you are using the CodeQL Action, review the related [CodeQL Action security advisory](https://github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x).
+
+### Bug Fixes
+
+- Fixed a bug where `codeql database create --codescanning-config`, `codeql database init --codescanning-config`, `codeql database analyze --download` and `codeql pack create` did not use the credentials passed with `--registries-auth-stdin` to download packs.
+
 ## Release 2.27.6 (2026-11-24)
 
 ### Security Fixes
